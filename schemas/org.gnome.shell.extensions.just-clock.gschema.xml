@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.just-clock" path="/org/gnome/shell/extensions/just-clock/">
+    <key name="opacity" type="i">
+      <default>80</default>
+      <summary>Overlay opacity</summary>
+      <description>Opacity of the clock overlay (0-100)</description>
+      <range min="0" max="100"/>
+    </key>
+    <key name="position-x" type="i">
+      <default>-1</default>
+      <summary>X position</summary>
+      <description>X coordinate of the overlay (-1 for default center)</description>
+    </key>
+    <key name="position-y" type="i">
+      <default>-1</default>
+      <summary>Y position</summary>
+      <description>Y coordinate of the overlay (-1 for default top)</description>
+    </key>
+  </schema>
+</schemalist>

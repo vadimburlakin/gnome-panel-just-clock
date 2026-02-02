@@ -1,0 +1,44 @@
+.clock-overlay {
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 8px;
+    padding: 4px 12px;
+    spacing: 0px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.clock-overlay:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+    cursor: move;
+}
+
+.clock-overlay-date {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: normal;
+}
+
+.clock-overlay-spacer {
+    font-size: 14px;
+    color: transparent;
+}
+
+.clock-overlay-time {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.clock-overlay-battery-icon {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.clock-overlay-battery {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.battery-low {
+    color: #ff4444 !important;
+    font-weight: bold !important;
+}

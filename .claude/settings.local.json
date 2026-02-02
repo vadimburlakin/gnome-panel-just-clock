@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(glib-compile-schemas:*)",
+      "Bash(chmod:*)",
+      "Bash(tree:*)",
+      "Bash(ln:*)",
+      "Bash(gnome-extensions enable:*)",
+      "Bash(journalctl:*)",
+      "Bash(gnome-extensions disable:*)",
+      "Bash(gnome-extensions info:*)"
+    ]
+  }
+}
