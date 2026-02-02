@@ -237,7 +237,7 @@ export default class JustClockExtension extends Extension {
         this._clockOverlay = new ClockOverlay(settings);
         Main.layoutManager.addChrome(this._clockOverlay, {
             affectsInputRegion: true,
-            trackFullscreen: false,
+            trackFullscreen: true,
         });
 
         // Create hot edge for panel reveal
