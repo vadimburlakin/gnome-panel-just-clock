@@ -1,49 +1,75 @@
 # Just Clock - GNOME Shell Extension
 
-A GNOME Shell extension that hides the top panel and displays a draggable overlay with time, date, and battery information.
+GNOME is great. But why copy the questionable design choices from macOS? The top panel takes up precious screen space and sits there doing nothing most of the time. Why not hide it when you're not using it? Show it only when you actually need it. All I really need is my clock, battery level, and keyboard layout. Just be minimal...
+
+This is a GNOME Shell extension that hides the top panel and displays a compact, draggable overlay with only the essentials. Reclaim your screen space — apps can now maximize to full height while you keep time, date, keyboard layout, and battery info visible in a tiny, unobtrusive widget.
+
+Also recommend to install Dash to Dock along with this extension.
 
 ## Features
 
-- Hides the default GNOME top panel
-- Shows a small, elegant overlay with:
-  - Current time (updates every second)
-  - Current date
-  - Battery status and percentage
-- Configurable opacity/transparency
-- Draggable to any position on the desktop
-- Default position at top center
+- **Hides the top panel** - Reclaim screen space for your applications
+- **Compact overlay display** showing:
+  - Date (short format: "Feb 2")
+  - Time (24-hour format: "19:00")
+  - Current keyboard layout (e.g., "EN", "RU")
+  - Battery percentage with low battery warning
+- **Pressure-based panel reveal** - Push mouse to top edge and hold to temporarily show the panel
+- **Smart panel hiding** - Panel stays visible while interacting with menus
+- **Draggable overlay** - Position anywhere on desktop, saved automatically
+- **Configurable opacity/transparency**
+- **Fullscreen awareness** - Overlay hides during fullscreen applications (videos, games)
+- **Panel overlays windows** - When revealed, panel doesn't resize maximized windows
+
+## Display Format
+
+```
+Feb 2   19:00  EN  99%
+```
+
+- Battery percentage turns **bold red** when ≤20%
 
 ## Installation
 
-1. Copy the extension to your local extensions directory:
-   ```bash
-   mkdir -p ~/.local/share/gnome-shell/extensions/just-clock@gnome-panel
-   cp -r * ~/.local/share/gnome-shell/extensions/just-clock@gnome-panel/
-   ```
+### Using symlink (for development)
 
-2. Restart GNOME Shell:
+```bash
+ln -sf /path/to/gnome-panel-just-clock ~/.local/share/gnome-shell/extensions/just-clock@gnome-panel
+```
+
+### Manual installation
+
+```bash
+mkdir -p ~/.local/share/gnome-shell/extensions/just-clock@gnome-panel
+cp -r * ~/.local/share/gnome-shell/extensions/just-clock@gnome-panel/
+```
+
+### After installation
+
+1. Restart GNOME Shell:
    - On X11: Press `Alt+F2`, type `r`, and press Enter
    - On Wayland: Log out and log back in
 
-3. Enable the extension:
+2. Enable the extension:
    ```bash
    gnome-extensions enable just-clock@gnome-panel
    ```
 
 ## Usage
 
+### Revealing the Panel
+
+Push your mouse cursor to the top edge of the screen and **hold for ~250ms**. The panel will slide down, and the clock overlay will hide. Move your mouse away from the panel to hide it again.
+
 ### Moving the Overlay
 
-Simply click and drag the overlay to move it anywhere on your screen. The position will be saved automatically.
+Click and drag the overlay to move it anywhere on your screen. The position is saved automatically.
 
 ### Configuring Settings
 
-Open the extension preferences:
 ```bash
 gnome-extensions prefs just-clock@gnome-panel
 ```
-
-Or use GNOME Extensions app.
 
 Available settings:
 - **Opacity**: Adjust transparency level (0-100%)
@@ -58,12 +84,11 @@ rm -rf ~/.local/share/gnome-shell/extensions/just-clock@gnome-panel
 
 ## Compatibility
 
-This extension is compatible with GNOME Shell 45, 46, and 47.
+GNOME Shell 45, 46, 47, 48, and 49.
 
-## Development
+## Files
 
-The extension consists of:
-- `extension.js` - Main extension logic
+- `extension.js` - Main extension logic (panel hiding, overlay, hot edge)
 - `prefs.js` - Preferences UI
 - `stylesheet.css` - Overlay styling
 - `metadata.json` - Extension metadata
