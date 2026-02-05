@@ -6,6 +6,7 @@ import St from 'gi://St';
 import UPower from 'gi://UPowerGlib';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as Keyboard from 'resource:///org/gnome/shell/ui/status/keyboard.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const ClockOverlay = GObject.registerClass(
@@ -41,9 +42,9 @@ class ClockOverlay extends St.BoxLayout {
             text: '',
         });
 
-        // Create battery icon label
-        this._batteryIcon = new St.Label({
-            style_class: 'clock-overlay-battery-icon',
+        // Create keyboard layout label
+        this._keyboardLabel = new St.Label({
+            style_class: 'clock-overlay-keyboard',
             text: '',
         });
 
@@ -56,7 +57,7 @@ class ClockOverlay extends St.BoxLayout {
         this.add_child(this._dateLabel);
         this.add_child(this._spacer);
         this.add_child(this._timeLabel);
-        this.add_child(this._batteryIcon);
+        this.add_child(this._keyboardLabel);
         this.add_child(this._batteryLabel);
 
         // Update clock immediately and then every second
@@ -68,6 +69,9 @@ class ClockOverlay extends St.BoxLayout {
 
         // Setup battery monitoring
         this._setupBattery();
+
+        // Setup keyboard layout monitoring
+        this._setupKeyboard();
 
         // Setup dragging
         this._setupDragging();
@@ -102,38 +106,46 @@ class ClockOverlay extends St.BoxLayout {
             const percentage = Math.round(device.percentage);
             const state = device.state;
 
-            let icon = '';
-
             // Check if battery is low (20% or less) while discharging
             const isLowBattery = percentage <= 20 && state === UPower.DeviceState.DISCHARGING;
 
-            if (isLowBattery) {
-                icon = '🪫';  // Low battery icon
-            } else if (state === UPower.DeviceState.CHARGING) {
-                icon = '⚡';
-            } else if (state === UPower.DeviceState.DISCHARGING) {
-                icon = '🔋';
-            } else if (state === UPower.DeviceState.FULLY_CHARGED) {
-                icon = '🔌';
-            } else {
-                icon = '🔋';
-            }
-
-            this._batteryIcon.text = `  ${icon}`;
-            this._batteryLabel.text = `${percentage}%`;
+            this._batteryLabel.text = `  ${percentage}%`;
 
             // Change color to bold red if battery is low
             if (isLowBattery) {
-                this._batteryIcon.add_style_class_name('battery-low');
                 this._batteryLabel.add_style_class_name('battery-low');
             } else {
-                this._batteryIcon.remove_style_class_name('battery-low');
                 this._batteryLabel.remove_style_class_name('battery-low');
             }
         } catch (e) {
-            this._batteryIcon.text = '  🔋';
-            this._batteryLabel.text = 'N/A';
+            this._batteryLabel.text = '  N/A';
             console.error('Error reading battery:', e);
+        }
+    }
+
+    _setupKeyboard() {
+        this._inputSourceManager = Keyboard.getInputSourceManager();
+        this._updateKeyboard();
+
+        // Update when keyboard layout changes
+        this._keyboardChangedId = this._inputSourceManager.connect('current-source-changed', () => {
+            this._updateKeyboard();
+        });
+    }
+
+    _updateKeyboard() {
+        try {
+            const currentSource = this._inputSourceManager.currentSource;
+            if (currentSource) {
+                // Get short name (e.g., "en", "ru", "de")
+                const shortName = currentSource.shortName || currentSource.id || '??';
+                this._keyboardLabel.text = `  ${shortName.toUpperCase()}`;
+            } else {
+                this._keyboardLabel.text = '  ??';
+            }
+        } catch (e) {
+            this._keyboardLabel.text = '  ??';
+            console.error('Error reading keyboard layout:', e);
         }
     }
 
@@ -200,6 +212,11 @@ class ClockOverlay extends St.BoxLayout {
         if (this._batteryTimeout) {
             GLib.source_remove(this._batteryTimeout);
             this._batteryTimeout = null;
+        }
+
+        if (this._keyboardChangedId && this._inputSourceManager) {
+            this._inputSourceManager.disconnect(this._keyboardChangedId);
+            this._keyboardChangedId = null;
         }
 
         if (this._settingsChangedId) {

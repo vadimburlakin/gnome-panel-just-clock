@@ -33,6 +33,11 @@
     color: #ffffff;
 }
 
+.clock-overlay-keyboard {
+    font-size: 14px;
+    color: #ffffff;
+}
+
 .clock-overlay-battery {
     font-size: 14px;
     color: #ffffff;
